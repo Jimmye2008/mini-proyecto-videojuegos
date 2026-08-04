@@ -152,3 +152,148 @@ void buscarVideojuego(string nombres[], int horas[], double calificaciones[], in
         cout << "Calificacion: " << calificaciones[posicionEncontrada] << endl;
     }
 }
+
+// Muestra el reporte general con al menos dos calculos sobre los datos
+void mostrarReporte(string nombres[], int horas[], double calificaciones[], int cantidad)
+{
+    if (cantidad == 0)
+    {
+        cout << endl << "Todavia no hay videojuegos registrados." << endl;
+        return;
+    }
+
+    int sumaHoras = 0;
+    double sumaCalificaciones = 0;
+    int indiceMasHoras = 0;
+    int indiceMayorCalificacion = 0;
+
+    for (int i = 0; i < cantidad; i++)
+    {
+        sumaHoras = sumaHoras + horas[i];
+        sumaCalificaciones = sumaCalificaciones + calificaciones[i];
+
+        if (horas[i] > horas[indiceMasHoras])
+        {
+            indiceMasHoras = i;
+        }
+
+        if (calificaciones[i] > calificaciones[indiceMayorCalificacion])
+        {
+            indiceMayorCalificacion = i;
+        }
+    }
+
+    double promedioCalificacion = sumaCalificaciones / cantidad;
+
+    cout << endl <<  "REPORTE GENERAL " << endl;
+    cout << "Cantidad de videojuegos registrados: " << cantidad << endl;
+    cout << "Total de horas jugadas acumuladas: " << sumaHoras << endl;
+    cout << "Promedio de calificacion general: " << promedioCalificacion << endl;
+    cout << "Juego con mas horas jugadas: " << nombres[indiceMasHoras] << " (" << horas[indiceMasHoras] << " horas)" << endl;
+    cout << "Juego mejor calificado: " << nombres[indiceMayorCalificacion] << " (" << calificaciones[indiceMayorCalificacion] << ")" << endl;
+}
+
+// Componente creativo: recomienda el proximo juego a jugar.
+// Busca, entre los juegos con menos horas jugadas que el promedio, el que
+// tiene la mejor calificacion, es decir, un juego bien calificado que el
+// usuario todavia no ha explorado a fondo.
+void recomendarJuego(string nombres[], int horas[], double calificaciones[], int cantidad)
+{
+    if (cantidad == 0)
+    {
+        cout << endl << "Todavia no hay videojuegos registrados." << endl;
+        return;
+    }
+
+    int sumaHoras = 0;
+    for (int i = 0; i < cantidad; i++)
+    {
+        sumaHoras = sumaHoras + horas[i];
+    }
+    double promedioHoras = (double) sumaHoras / cantidad;
+
+    bool hayRecomendacion = false;
+    int indiceRecomendado = -1;
+
+    for (int i = 0; i < cantidad; i++)
+    {
+        if (horas[i] < promedioHoras)
+        {
+            if (!hayRecomendacion || calificaciones[i] > calificaciones[indiceRecomendado])
+            {
+                indiceRecomendado = i;
+                hayRecomendacion = true;
+            }
+        }
+    }
+
+    cout << endl <<  "RECOMENDACION " << endl;
+    if (hayRecomendacion)
+    {
+        cout << "Deberias seguir jugando: " << nombres[indiceRecomendado]
+             << " (calificacion " << calificaciones[indiceRecomendado]
+             << ", con solo " << horas[indiceRecomendado] << " horas jugadas)." << endl;
+    }
+    else
+    {
+        cout << "Ya le has dedicado bastante tiempo a todos tus juegos registrados. No hay una recomendacion nueva por ahora." << endl;
+    }
+}
+
+int main()
+{
+    string nombres[MAX_JUEGOS];
+    int horas[MAX_JUEGOS];
+    double calificaciones[MAX_JUEGOS];
+    int cantidad = 0;
+
+    int opcion;
+
+    do
+    {
+        mostrarMenu();
+        opcion = leerOpcionMenu();
+
+        switch (opcion)
+        {
+            case 1:
+                cantidad = registrarVideojuego(nombres, horas, calificaciones, cantidad);
+                break;
+
+            case 2:
+                mostrarVideojuegos(nombres, horas, calificaciones, cantidad);
+                break;
+
+            case 3:
+            {
+                if (cantidad == 0)
+                {
+                    cout << endl << "Todavia no hay videojuegos registrados." << endl;
+                }
+                else
+                {
+                    string nombreBuscado;
+                    cout << endl << "Ingrese el nombre del videojuego a buscar: ";
+                    cin >> nombreBuscado;
+                    buscarVideojuego(nombres, horas, calificaciones, cantidad, nombreBuscado);
+                }
+                break;
+            }
+
+            case 4:
+                mostrarReporte(nombres, horas, calificaciones, cantidad);
+                break;
+
+            case 5:
+                recomendarJuego(nombres, horas, calificaciones, cantidad);
+                break;
+
+            case 6:
+                cout << endl << "Cerrando el sistema. Hasta la proxima partida." << endl;
+                break;
+        }
+
+    } while (opcion != 6);
+
+    return 0;
+}
