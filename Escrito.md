@@ -19,3 +19,24 @@ El sistema permite registrar hasta 20 videojuegos.
 6. **Salir**: finaliza el programa.
 
 El menu se repite hasta que se selecciona la opcion 6.
+
+## Funcionalidad creativa
+La opcion 5 implementa una recomendacion real basada en los datos ingresados: calcula el promedio de horas jugadas de toda la coleccion y, entre los juegos que estan por debajo de ese promedio, elige el que tiene la calificacion mas alta. Esto sugiere continuar con un juego que ya se disfruto pero que se ha jugado poco, en lugar de simplemente mostrar un mensaje generico.
+
+## Instrucciones para compilar y ejecutar
+Con g++ instalado (por ejemplo desde MSYS2 o MinGW):
+
+```
+g++ main.cpp -o main.exe
+.\main.exe
+```
+
+En Linux o macOS:
+
+```
+g++ main.cpp -o main
+./main
+```
+
+## Autor
+Jimmy Bejarano
