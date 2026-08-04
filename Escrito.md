@@ -1,0 +1,2 @@
+# Mi Coleccion de Videojuegos
+Sistema de gestion en consola para registrar, consultar y analizar una coleccion personal de videojuegos, desarrollado en C++ como mini-proyecto integrador del bootcamp Programacion Cero a POO.
