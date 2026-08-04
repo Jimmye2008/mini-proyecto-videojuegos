@@ -46,3 +46,109 @@ int leerOpcionMenu()
 
     return opcion;
 }
+
+// Funciones de validacion
+
+// Pide las horas jugadas y valida que no sean negativas
+int pedirHorasJugadas()
+{
+    int horas;
+    cout << "Ingrese las horas jugadas: ";
+    cin >> horas;
+
+    while (horas < 0)
+    {
+        cout << "Valor invalido. Las horas jugadas no pueden ser negativas: ";
+        cin >> horas;
+    }
+
+    return horas;
+}
+
+// Pide la calificacion y valida que este entre 0 y 10
+double pedirCalificacion()
+{
+    double calificacion;
+    cout << "Ingrese la calificacion del juego (0 a 10): ";
+    cin >> calificacion;
+
+    while (calificacion < 0 || calificacion > 10)
+    {
+        cout << "Valor invalido. Ingrese una calificacion entre 0 y 10: ";
+        cin >> calificacion;
+    }
+
+    return calificacion;
+}
+
+// Funciones principales del sistema
+
+// Registra un nuevo videojuego. Devuelve la cantidad actualizada de registros
+int registrarVideojuego(string nombres[], int horas[], double calificaciones[], int cantidad)
+{
+    if (cantidad >= MAX_JUEGOS)
+    {
+        cout << endl << "Se alcanzo el limite de " << MAX_JUEGOS << " videojuegos. No se puede registrar mas." << endl;
+        return cantidad;
+    }
+
+    cout << endl << "Ingrese el nombre del videojuego (sin espacios): ";
+    cin >> nombres[cantidad];
+
+    horas[cantidad] = pedirHorasJugadas();
+    calificaciones[cantidad] = pedirCalificacion();
+
+    cout << "Videojuego registrado correctamente." << endl;
+
+    return cantidad + 1;
+}
+
+// Muestra todos los videojuegos registrados
+void mostrarVideojuegos(string nombres[], int horas[], double calificaciones[], int cantidad)
+{
+    if (cantidad == 0)
+    {
+        cout << endl << "Todavia no hay videojuegos registrados." << endl;
+        return;
+    }
+
+    cout << endl <<  "COLECCION DE VIDEOJUEGOS " << endl;
+    for (int i = 0; i < cantidad; i++)
+    {
+        cout << (i + 1) << ". " << nombres[i]
+             << " - Horas jugadas: " << horas[i]
+             << " - Calificacion: " << calificaciones[i] << endl;
+    }
+}
+
+// Busca un videojuego por nombre mediante busqueda secuencial
+void buscarVideojuego(string nombres[], int horas[], double calificaciones[], int cantidad, string nombreBuscado)
+{
+    if (cantidad == 0)
+    {
+        cout << endl << "Todavia no hay videojuegos registrados." << endl;
+        return;
+    }
+
+    int posicionEncontrada = -1;
+    for (int i = 0; i < cantidad; i++)
+    {
+        if (nombres[i] == nombreBuscado)
+        {
+            posicionEncontrada = i;
+            break;
+        }
+    }
+
+    if (posicionEncontrada == -1)
+    {
+        cout << endl << "No se encontro ningun videojuego con el nombre \"" << nombreBuscado << "\"." << endl;
+    }
+    else
+    {
+        cout << endl << "Videojuego encontrado:" << endl;
+        cout << "Nombre: " << nombres[posicionEncontrada] << endl;
+        cout << "Horas jugadas: " << horas[posicionEncontrada] << endl;
+        cout << "Calificacion: " << calificaciones[posicionEncontrada] << endl;
+    }
+}
